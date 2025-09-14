@@ -5,18 +5,16 @@ export default function CallPageAlt() {
   const [number, setNumber] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Auto-focus on load
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
 
-  // Allow only digits
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value.replace(/\D/g, ""); // remove non-digits
+    const value = e.target.value.replace(/\D/g, ""); 
     setNumber(value);
   };
 
-  // Check if number is exactly 10 digits
   const isValid = /^\d{10}$/.test(number);
 
   return (
@@ -24,7 +22,6 @@ export default function CallPageAlt() {
       <div className="backdrop-blur-lg bg-white/10 border border-gray-700 rounded-2xl shadow-2xl p-8 w-96 text-center">
         <h1 className="text-3xl font-bold text-white mb-6">📱 Dial a Number</h1>
 
-        {/* Input Field */}
         <input
           ref={inputRef}
           type="tel"
@@ -35,14 +32,13 @@ export default function CallPageAlt() {
           className="bg-black/50 text-white border border-gray-600 rounded-lg px-4 py-2 mb-3 w-full text-center placeholder-gray-400 focus:ring-2 focus:ring-blue-400 outline-none"
         />
 
-        {/* Error message */}
+      
         {number && !isValid && (
           <p className="text-red-400 text-sm mb-2">
             Number must be exactly 10 digits
           </p>
         )}
 
-        {/* Call Button */}
         {isValid ? (
           <a
             href={`tel:${number}`}
